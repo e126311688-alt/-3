@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新手教學與切片排錯指南 | Bambu Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-zinc-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="font-bold tracking-tight text-lg text-zinc-900">Bambu Lab</span>
+        <span class="text-zinc-300">|</span>
+        <span class="text-sm text-zinc-500">新手教學指南</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm text-zinc-600">
+        <a href="index.html" class="hover:text-zinc-900 transition">機型總覽</a>
+        <a href="accessories.html" target="_blank" class="hover:text-zinc-900 transition">周邊配件</a>
+        <a href="guide.html" target="_blank" class="hover:text-zinc-900 transition">新手教學 ↗</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-14 space-y-16">
+
+    <!-- Title -->
+    <div>
+      <p class="text-xs font-medium tracking-widest uppercase text-zinc-500 mb-2">Beginner Guide & Troubleshooting</p>
+      <h1 class="text-3xl font-semibold tracking-tight text-zinc-900">新手入門與 Bambu Studio 切片教學</h1>
+      <p class="text-zinc-500 text-sm mt-2 max-w-2xl">
+        從第一次開箱校準、切片軟體關鍵參數解析，到常見列印失敗原因與排除方式，協助快速上手高速 3D 列印。
+      </p>
+    </div>
+
+    <!-- Section 1: 4-Step Quick Start -->
+    <section>
+      <h2 class="text-xl font-semibold text-zinc-900 mb-5">1. 第一次使用標準流程</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white border border-zinc-200 rounded-lg p-5">
+          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 01</div>
+          <h3 class="font-semibold text-zinc-900 text-base">硬體檢查與清潔</h3>
+          <p class="text-xs text-zinc-500 mt-2 leading-relaxed">
+            確實拆除所有運輸固定螺絲與泡棉。開印前以中性清潔劑或異丙醇擦拭 PEI 列印板，避免手部油脂影響附著力。
+          </p>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-lg p-5">
+          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 02</div>
+          <h3 class="font-semibold text-zinc-900 text-base">連網與全自動校準</h3>
+          <p class="text-xs text-zinc-500 mt-2 leading-relaxed">
+            綁定 Bambu Handy 與 Bambu Studio 帳號。首次開機完整執行自動調平、共振補償與馬達降噪校準。
+          </p>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-lg p-5">
+          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 03</div>
+          <h3 class="font-semibold text-zinc-900 text-base">匯入模型與切片</h3>
+          <p class="text-xs text-zinc-500 mt-2 leading-relaxed">
+            於 Bambu Studio 確認機型、噴嘴口徑（預設 0.4mm）、列印板類型與線材種類完全一致後，再按下「切片單盤」。
+          </p>
+        </div>
+        <div class="bg-white border border-zinc-200 rounded-lg p-5">
+          <div class="text-xs font-mono text-zinc-400 mb-2">STEP 04</div>
+          <h3 class="font-semibold text-zinc-900 text-base">觀察首層與取件</h3>
+          <p class="text-xs text-zinc-500 mt-2 leading-relaxed">
+            建議監看前 3 層確認線條平整貼合。完成後務必等熱床降溫至約 40°C 以下，再微彎彈簧鋼板取件。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Slicer Parameters Table -->
+    <section>
+      <div class="mb-5">
+        <h2 class="text-xl font-semibold text-zinc-900">2. Bambu Studio 必學切片參數</h2>
+        <p class="text-sm text-zinc-500 mt-1">新手最常調整的 5 個核心設定，影響表面精細度、強度與成功率。</p>
+      </div>
+      <div class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse min-w-[680px]">
+            <thead class="bg-zinc-50 border-b border-zinc-200 text-xs text-zinc-500">
+              <tr>
+                <th class="p-4 font-medium w-44">參數名稱</th>
+                <th class="p-4 font-medium w-44">新手建議預設</th>
+                <th class="p-4 font-medium">實際影響與調整時機</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-xs sm:text-sm">
+              <tr>
+                <td class="p-4 font-medium text-zinc-900">層高 (Layer Height)</td>
+                <td class="p-4 font-mono text-zinc-700">0.20 mm</td>
+                <td class="p-4 text-zinc-600">數值越小（如 0.08~0.12mm）表面越細緻但耗時較長；0.28mm 適合快速測試尺寸的草稿件。</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium text-zinc-900">牆數 (Wall Loops)</td>
+                <td class="p-4 font-mono text-zinc-700">2 ~ 3 層</td>
+                <td class="p-4 text-zinc-600">增加牆數比單純拉高填充率更能提升機構件強度；受力零件建議提高至 4 層以上。</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium text-zinc-900">填充率與樣式 (Infill)</td>
+                <td class="p-4 font-mono text-zinc-700">15% · 螺旋體 (Gyroid)</td>
+                <td class="p-4 text-zinc-600">避免預設的網格 (Grid) 在高速列印時刮噴頭；改用螺旋體 (Gyroid) 受力平均且較安靜。</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium text-zinc-900">支撐 (Support)</td>
+                <td class="p-4 font-mono text-zinc-700">樹狀 (自動) · 僅熱床</td>
+                <td class="p-4 text-zinc-600">懸空角度超過 45° 時開啟。樹狀支撐 (Tree) 較省料、好拆除，對外觀件較友善。</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-medium text-zinc-900">裙邊 (Brim)</td>
+                <td class="p-4 font-mono text-zinc-700">接觸面積小時開啟</td>
+                <td class="p-4 text-zinc-600">細高模型或尖角容易翹邊時，開啟 Outer Brim（約 5mm）可大幅增加底層固定力。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Troubleshooting Filterable Grid -->
+    <section>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-xl font-semibold text-zinc-900">3. 常見列印問題與排錯</h2>
+          <p class="text-sm text-zinc-500 mt-1">依據問題類型篩選或搜尋關鍵字（如「翹邊」、「拉絲」、「堵頭」）。</p>
+        </div>
+        <div class="w-full md:w-64">
+          <input
+            id="faq-search"
+            type="text"
+            placeholder="搜尋症狀關鍵字..."
+            class="w-full bg-white border border-zinc-300 rounded-md px-3.5 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900 transition"
+          />
+        </div>
+      </div>
+
+      <div id="issue-filters" class="flex flex-wrap gap-2 mb-6"></div>
+      <div id="issue-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- Section 4: Interactive Pre-Print Checklist -->
+    <section>
+      <div class="bg-white border border-zinc-200 rounded-lg p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-semibold text-zinc-900">4. 送出列印前快速檢查清單</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">每次按下「列印單盤」前快速確認，降低 90% 的低級失誤。</p>
+          </div>
+          <span id="checklist-status" class="font-mono text-xs text-zinc-600">已完成 0 / 5 項</span>
+        </div>
+
+        <div class="w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden mb-5">
+          <div id="checklist-bar" class="h-full bg-[#00ae42] transition-all duration-200" style="width: 0%;"></div>
+        </div>
+
+        <div id="checklist-items" class="space-y-2.5 text-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white mt-12 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2">
+      <span>Bambu Lab 新手教學與切片排錯指南</span>
+      <a href="index.html" class="hover:text-zinc-900 transition">返回主機配置頁</a>
+    </div>
+  </footer>
+
+  <script>
+    const ISSUE_CATS = ['全部', '附著與翹邊', '外觀與表面', '擠出與硬體', '軟體設定'];
+
+    const ISSUES = [
+      {
+        cat: '附著與翹邊',
+        title: '模型邊角翹起（Warping / 翹邊）',
+        cause: '熱床上有手油灰塵、冷卻過快或接觸面積不足。',
+        fix: '用洗碗精清潔 PEI 列印板並擦乾；開啟 5mm Brim 裙邊；列印 ABS/ASA 時務必關閉門窗並降低輔助風扇轉速。'
+      },
+      {
+        cat: '附著與翹邊',
+        title: '列印到一半整件脫落（炒麵）',
+        cause: '首層沒有黏牢、模型高瘦晃動，或切片軟體選錯列印板類型。',
+        fix: '確認 Bambu Studio 左上角「列印板」與機台實際放的板子一致（紋理 PEI / 光滑 PEI）；視情況塗抹薄層液體熱床膠。'
+      },
+      {
+        cat: '外觀與表面',
+        title: '模型之間有細絲（Stringing / 拉絲）',
+        cause: '線材受潮（最常見），或噴頭溫度偏高。',
+        fix: '先將線材烘乾（PLA 約 50°C / PETG 約 65°C，4~8 小時）；若依然拉絲，可稍微調降噴頭溫度 5~10°C。'
+      },
+      {
+        cat: '外觀與表面',
+        title: '表面有橫向刮痕或撞擊聲',
+        cause: '填充樣式使用預設的 Grid（網格），噴嘴高速通過交叉處產生摩擦。',
+        fix: '將「強度 → 稀疏填充樣式」改為「螺旋體 (Gyroid)」或「交叉孵化 (Cross Hatch)」即可解決。'
+      },
+      {
+        cat: '擠出與硬體',
+        title: '突然不出料 / 擠出機喀喀響（堵頭）',
+        cause: '封閉機箱印 PLA 未開門導致熱蠕變（Heat Creep），或線材雜質卡住噴嘴。',
+        fix: '列印 PLA / PETG / TPU 時將上蓋或玻璃門打開通風；若已堵頭，可使用通針或執行冷拉（Cold Pull）清潔噴嘴。'
+      },
+      {
+        cat: '軟體設定',
+        title: '切片後找不到支撐或懸空垂落',
+        cause: '模型擺放方向不當，或未開啟支撐功能。',
+        fix: '先用「自動擺放 / 選擇面貼合熱床」減少懸空；必要時勾選「啟用支撐」，類型選擇「樹狀 (自動)」。'
+      }
+    ];
+
+    const CHECKLIST = [
+      'PEI 列印板表面已清潔、無殘留廢料與指紋油污',
+      '切片軟體內的「機型 / 噴嘴口徑 / 熱床板類型」與實機完全一致',
+      '填充樣式已確認非易刮噴頭的網格（建議改用 Gyroid）',
+      '列印 PLA / PETG / TPU 時已適度打開機門或上蓋保持通風（封閉機型）',
+      '確認線材捲盤順暢不打結，且線材剩餘重量大於預估用量'
+    ];
+
+    let activeCat = '全部';
+    let searchTerm = '';
+    const checkedSet = new Set();
+
+    function renderFilters() {
+      document.getElementById('issue-filters').innerHTML = ISSUE_CATS.map(cat => {
+        const active = cat === activeCat;
+        return `<button onclick="setCat('${cat}')" class="px-3.5 py-1.5 rounded-md text-xs font-medium border transition ${
+          active ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      renderFilters();
+      renderIssues();
+    }
+
+    function renderIssues() {
+      const q = searchTerm.toLowerCase();
+      const filtered = ISSUES.filter(item => {
+        const matchCat = activeCat === '全部' || item.cat === activeCat;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.cause.toLowerCase().includes(q) || item.fix.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('issue-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">找不到符合的症狀說明。</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white border border-zinc-200 rounded-lg p-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-100 text-zinc-600">${item.cat}</span>
+          </div>
+          <h3 class="font-semibold text-zinc-900 text-base">${item.title}</h3>
+          <div class="text-xs text-zinc-500"><span class="font-medium text-zinc-700">常見原因：</span>${item.cause}</div>
+          <div class="text-xs text-zinc-600 bg-zinc-50 border border-zinc-100 rounded p-3 leading-relaxed">
+            <span class="font-medium text-zinc-900">解決方式：</span>${item.fix}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChecklist() {
+      document.getElementById('checklist-items').innerHTML = CHECKLIST.map((text, idx) => {
+        const done = checkedSet.has(idx);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-md border cursor-pointer transition ${
+            done ? 'bg-emerald-50/60 border-emerald-200 text-zinc-500 line-through' : 'bg-white border-zinc-200 hover:border-zinc-400 text-zinc-800'
+          }">
+            <input type="checkbox" class="mt-0.5 accent-[#00ae42]" ${done ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+            <span>${text}</span>
+          </label>
+        `;
+      }).join('');
+      const pct = Math.round((checkedSet.size / CHECKLIST.length) * 100);
+      document.getElementById('checklist-bar').style.width = `${pct}%`;
+      document.getElementById('checklist-status').textContent = `已完成 ${checkedSet.size} / ${CHECKLIST.length} 項`;
+    }
+
+    function toggleCheck(idx) {
+      if (checkedSet.has(idx)) checkedSet.delete(idx);
+      else checkedSet.add(idx);
+      renderChecklist();
+    }
+
+    document.getElementById('faq-search').addEventListener('input', e => {
+      searchTerm = e.target.value.trim();
+      renderIssues();
+    });
+
+    renderFilters();
+    renderIssues();
+    renderChecklist();
+  </script>
+</body>
+</html>

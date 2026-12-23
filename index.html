@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bambu Lab | 3D 列印系統規格與配置</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bambu: { DEFAULT: '#00ae42', dark: '#008c35' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .pei-grid {
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    /* Before/After Slider Handle */
+    .compare-slider {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .compare-after {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #18181b;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+    .compare-handle::after {
+      content: "⇄";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #18181b;
+      color: #fff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-zinc-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#scroll-video-section" class="flex items-center gap-3">
+        <span class="font-bold tracking-tight text-lg text-zinc-900">Bambu Lab</span>
+        <span class="text-zinc-300">|</span>
+        <span class="text-sm text-zinc-500 hidden sm:inline">規格與配置中心</span></a>
+     
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-600">
+        <a href="#machines" class="hover:text-zinc-900 transition">機型規格</a>
+        <a href="#compare" class="hover:text-zinc-900 transition">規格比較</a>
+        <a href="#showcase" class="hover:text-zinc-900 transition">品質與案例</a>
+        <a href="#filaments" class="hover:text-zinc-900 transition">線材相容</a>
+        <a href="#upgrades" class="hover:text-zinc-900 transition">系統選配</a>
+        <a href="accessories.html" target="_blank" class="text-zinc-900 font-medium hover:text-bambu transition">周邊配件目錄 ↗</a>
+        <a href="guide.html" target="_blank" class="text-zinc-900 font-medium hover:text-bambu transition">新手教學 ↗</a>
+
+      </nav>
+
+      <button onclick="toggleDrawer(true)" class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-md border border-zinc-300 bg-white hover:border-zinc-900 transition text-sm">
+        <span class="font-medium text-zinc-900">配置清單</span>
+        <span id="nav-total-price" class="font-mono text-xs text-zinc-600">NT$ 0</span>
+        <span id="nav-badge" class="min-w-[20px] h-5 px-1.5 rounded bg-zinc-900 text-white text-[11px] font-medium flex items-center justify-center">1</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. Scroll-driven Timelapse Hero (Apple Style) -->
+  <!-- Hero Section: Autoplay Video with Clean Typography -->
+<section id="hero" class="relative h-[88vh] min-h-[540px] w-full overflow-hidden bg-zinc-950 border-b border-zinc-200 flex items-center justify-center">
+  <!-- 背景影片：加上 autoplay、loop、muted、playsinline 即可正常自動循環播放 -->
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover opacity-80"
+  >
+    <source src="video_2026-12-11_17-35-14.mp4" type="video/mp4" />
+  </video>
+
+  <!-- 柔和暗化與底部淡出遮罩，讓文字清楚 -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/65 pointer-events-none"></div>
+
+  <!-- 畫面中央文字 -->
+  <div class="relative z-10 max-w-3xl mx-auto px-6 text-center text-white">
+    <p class="text-xs font-medium tracking-widest uppercase text-zinc-300 mb-3">
+      Desktop & Industrial 3D Printing Systems
+    </p>
+    <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
+      Bambu Lab 全系列 3D 列印機
+    </h1>
+    <p class="mt-4 text-sm sm:text-base text-zinc-200 leading-relaxed max-w-xl mx-auto">
+      涵蓋桌面級入門至企業級主動加熱腔體機型。選擇主機後即可即時檢視規格參數、線材相容性與原廠升級套件配置。
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href="#machines" class="px-6 py-2.5 rounded-md bg-white hover:bg-zinc-200 text-zinc-900 text-sm font-medium transition">
+        開始配置機型
+      </a>
+      <a href="accessories.html" target="_blank" class="px-6 py-2.5 rounded-md bg-black/35 hover:bg-black/55 border border-white/40 text-white text-sm font-medium backdrop-blur-sm transition">
+        瀏覽官方配件目錄 ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-6 py-16 space-y-20">
+
+    <!-- Step 1: Machine Selection + Specs + Audio & Build Volume Visualizer -->
+    <section id="machines" class="scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">1. 選擇主機型號</h2>
+        <p class="text-sm text-zinc-500 mt-1">切換機型將同步更新規格、成型尺寸比例圖、運轉音量試聽與線材相容狀態。</p>
+      </div>
+
+      <div id="machine-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6"></div>
+      <div id="active-machine-card" class="bg-white border border-zinc-200 rounded-lg p-6 sm:p-8"></div>
+
+      <!-- Feature: Interactive PEI Build Volume Comparison + Mouse X/Y Tracker -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-lg p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-900">成型尺寸視覺化對比（含熱床座標追蹤）</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">在下方熱床區域移動滑鼠，即時模擬切片座標位置。</p>
+            </div>
+            <div id="coord-readout" class="font-mono text-xs px-2.5 py-1 rounded bg-zinc-100 text-zinc-700 border border-zinc-200">
+              X: 128.0  Y: 128.0
+            </div>
+          </div>
+
+          <div id="bed-tracker" class="relative pei-grid border border-zinc-300 rounded-md h-64 bg-zinc-50 flex items-center justify-center overflow-hidden cursor-crosshair">
+            <!-- 256mm reference frame -->
+            <div class="w-48 h-48 border border-dashed border-zinc-400 flex items-center justify-center relative">
+              <span class="absolute -top-5 right-0 text-[10px] font-mono text-zinc-400">256 × 256 mm</span>
+              <!-- Dynamic active build plate -->
+              <div id="active-bed-box" class="bg-emerald-500/10 border-2 border-zinc-900 flex flex-col items-center justify-center transition-all duration-300" style="width: 100%; height: 100%;">
+                <span id="active-bed-label" class="font-mono text-xs font-semibold text-zinc-900">256 × 256 mm</span>
+                <span class="text-[11px] text-zinc-500 mt-1">可容納參考：標準馬克杯 / 治具底板</span>
+              </div>
+            </div>
+            <!-- Crosshair -->
+            <div id="bed-crosshair-x" class="hidden absolute left-0 right-0 h-px bg-zinc-900/20 pointer-events-none"></div>
+            <div id="bed-crosshair-y" class="hidden absolute top-0 bottom-0 w-px bg-zinc-900/20 pointer-events-none"></div>
+          </div>
+        </div>
+
+        <!-- Feature: Sound / Noise Comparison Simulator -->
+        <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-lg p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-900">運轉音量模擬試聽</h3>
+            <p class="text-xs text-zinc-500 mt-1">以 Web Audio 模擬不同機型在室內的實際運轉底噪與風扇聲壓感受。</p>
+
+            <div class="mt-5 space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-md border border-zinc-200 bg-zinc-50">
+                <div>
+                  <div class="text-xs font-semibold text-zinc-900">靜音模式 / A1 系列</div>
+                  <div class="text-[11px] text-zinc-500 font-mono">約 45 - 48 dB（圖書館 / 臥室）</div>
+                </div>
+                <button onclick="toggleNoiseSim('quiet', this)" class="px-3 py-1.5 rounded bg-white border border-zinc-300 hover:border-zinc-900 text-xs font-medium text-zinc-800 transition">
+                  試聽
+                </button>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-md border border-zinc-200 bg-zinc-50">
+                <div>
+                  <div class="text-xs font-semibold text-zinc-900">標準高速 / P1 & X1 系列</div>
+                  <div class="text-[11px] text-zinc-500 font-mono">約 55 - 60 dB（工作室 / 辦公室）</div>
+                </div>
+                <button onclick="toggleNoiseSim('normal', this)" class="px-3 py-1.5 rounded bg-white border border-zinc-300 hover:border-zinc-900 text-xs font-medium text-zinc-800 transition">
+                  試聽
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="audio-status" class="text-[11px] text-zinc-400 mt-4">提示：請確認裝置音量適中，點擊「試聽」可播放或停止。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Comparison Table -->
+    <section id="compare" class="scroll-mt-24">
+      <div class="flex items-center justify-between bg-white border border-zinc-200 rounded-lg p-5 cursor-pointer hover:border-zinc-400 transition" onclick="toggleCompareTable()">
+        <div>
+          <h2 class="text-lg font-semibold text-zinc-900">全系列 6 機型規格對照表</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">點擊展開或收合完整橫向參數比較。</p>
+        </div>
+        <span id="compare-toggle-text" class="text-sm font-medium text-zinc-700">展開表格</span>
+      </div>
+
+      <div id="compare-table-wrapper" class="hidden mt-3 bg-white border border-zinc-200 rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-sm text-left border-collapse min-w-[780px]"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature: Before / After Print Quality Slider & Case Studies -->
+    <section id="showcase" class="scroll-mt-24 space-y-10">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">實印品質對比與案例</h2>
+        <p class="text-sm text-zinc-500 mt-1">左右拖曳分割線比較不同層高設定之表面紋理，並檢視實際機構件列印參數。</p>
+      </div>
+
+      <!-- Before / After Slider -->
+      <div class="bg-white border border-zinc-200 rounded-lg p-6">
+        <div class="flex items-center justify-between text-xs text-zinc-500 mb-3">
+          <span>左側：0.08 mm 高精度細緻表面</span>
+          <span>右側：0.28 mm 高速草稿層紋</span>
+        </div>
+        <div id="compare-slider" class="compare-slider h-64 sm:h-80 rounded-md border border-zinc-200 bg-zinc-100">
+          <!-- Right / Background (0.28mm draft) -->
+          <div class="w-full h-full flex items-center justify-center bg-zinc-200 relative" style="background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 7px);">
+            <span class="px-3 py-1 rounded bg-white/90 text-xs font-mono text-zinc-800 border border-zinc-300">0.28mm 高速草稿（耗時 24 min）</span>
+          </div>
+          <!-- Left / Foreground (0.08mm fine) -->
+          <div id="compare-after" class="compare-after bg-zinc-50 flex items-center justify-center" style="background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 2px);">
+            <span class="px-3 py-1 rounded bg-zinc-900/90 text-xs font-mono text-white whitespace-nowrap">0.08mm 高精度（耗時 68 min）</span>
+          </div>
+          <div id="compare-handle" class="compare-handle"></div>
+        </div>
+        <p class="text-[11px] text-zinc-400 mt-3">提示：欲換成你自己的實拍對比圖，將兩個底圖區塊內加上 <code>&lt;img src="before.jpg" class="w-full h-full object-cover"&gt;</code> 即可。</p>
+      </div>
+
+      <!-- Case Studies Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white border border-zinc-200 rounded-lg p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-zinc-400 mb-1">案例 01 · 精密治具</div>
+            <h3 class="font-semibold text-zinc-900 text-base">光罩定位治具與保護套</h3>
+            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">針對人工對位誤差設計之客製定位夾具，配合高剛性線材控制裝配公差。</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-100 grid grid-cols-3 gap-2 text-[11px] font-mono">
+            <div><div class="text-zinc-400">線材</div><div class="text-zinc-800">PET-CF</div></div>
+            <div><div class="text-zinc-400">公差</div><div class="text-zinc-800">±0.03mm</div></div>
+            <div><div class="text-zinc-400">層高</div><div class="text-zinc-800">0.12mm</div></div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-zinc-400 mb-1">案例 02 · 機構改裝</div>
+            <h3 class="font-semibold text-zinc-900 text-base">機器人馬達轉接板</h3>
+            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">快速原型驗證與實機安裝測試用法蘭轉接件，兼顧輕量化與鎖附強度。</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-100 grid grid-cols-3 gap-2 text-[11px] font-mono">
+            <div><div class="text-zinc-400">線材</div><div class="text-zinc-800">PAHT-CF</div></div>
+            <div><div class="text-zinc-400">時間</div><div class="text-zinc-800">2h 15m</div></div>
+            <div><div class="text-zinc-400">層高</div><div class="text-zinc-800">0.16mm</div></div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-zinc-400 mb-1">案例 03 · 減震結構</div>
+            <h3 class="font-semibold text-zinc-900 text-base">醫療載具懸吊托盤組</h3>
+            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">模組化軸承支架與培養皿固定座，降低移動與加減速時之液體晃動。</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-100 grid grid-cols-3 gap-2 text-[11px] font-mono">
+            <div><div class="text-zinc-400">線材</div><div class="text-zinc-800">PETG HF</div></div>
+            <div><div class="text-zinc-400">時間</div><div class="text-zinc-800">4h 40m</div></div>
+            <div><div class="text-zinc-400">層高</div><div class="text-zinc-800">0.20mm</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Filament Compatibility -->
+    <section id="filaments" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">2. 線材相容性檢視</h2>
+          <p class="text-sm text-zinc-500 mt-1">
+            目前對應機型：<span id="filament-machine-name" class="text-zinc-900 font-medium"></span>。部分受限材料可透過下方硬體升級解鎖。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">支援 / 已解鎖</span>
+          <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 border border-amber-200">需升級套件</span>
+          <span class="px-2.5 py-1 rounded bg-zinc-100 text-zinc-500 border border-zinc-200">不建議</span>
+        </div>
+      </div>
+      <div id="filament-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Step 4: AMS & Upgrades -->
+    <section id="upgrades" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">3. 多色供料系統與周邊選配</h2>
+          <p class="text-sm text-zinc-500 mt-1">依所選機型篩選相容配件，勾選後即自動計入配置總價。</p>
+        </div>
+        <a href="accessories.html" target="_blank" class="text-xs font-medium text-zinc-700 hover:text-bambu transition underline underline-offset-4">
+          查看完整官方配件目錄 ↗
+        </a>
+      </div>
+
+      <div id="ams-card" class="mb-5 bg-white border border-zinc-200 rounded-lg p-6"></div>
+      <div id="upgrades-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+    <!-- Feature: Print Cost Calculator -->
+    <section id="calculator" class="scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">單件列印成本試算</h2>
+        <p class="text-sm text-zinc-500 mt-1">輸入切片軟體估算之重量與時間，快速計算材料費、電費與總成本。</p>
+      </div>
+      <div class="bg-white border border-zinc-200 rounded-lg p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-zinc-500 mb-1">模型重量 (g)</label>
+            <input id="calc-weight" type="number" value="85" min="1" class="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm font-mono focus:outline-none focus:border-zinc-900" oninput="calcCost()" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-500 mb-1">列印時間 (小時)</label>
+            <input id="calc-hours" type="number" value="3.5" step="0.5" min="0.1" class="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm font-mono focus:outline-none focus:border-zinc-900" oninput="calcCost()" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-500 mb-1">線材單價 (NT$ / 1kg)</label>
+            <input id="calc-fil-price" type="number" value="720" min="100" class="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm font-mono focus:outline-none focus:border-zinc-900" oninput="calcCost()" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-500 mb-1">電費費率 (NT$ / 度)｜預估耗電 0.12 kW</label>
+            <input id="calc-elec-rate" type="number" value="3.5" step="0.1" min="0" class="w-full border border-zinc-300 rounded-md px-3 py-2 text-sm font-mono focus:outline-none focus:border-zinc-900" oninput="calcCost()" />
+          </div>
+        </div>
+        <div class="lg:col-span-4 bg-zinc-50 border border-zinc-200 rounded-md p-5 space-y-2.5 text-sm">
+          <div class="flex justify-between text-zinc-600"><span>材料成本</span><span id="out-mat-cost" class="font-mono">NT$ 61</span></div>
+          <div class="flex justify-between text-zinc-600"><span>預估電費</span><span id="out-elec-cost" class="font-mono">NT$ 1.5</span></div>
+          <div class="pt-2.5 border-t border-zinc-200 flex justify-between items-baseline">
+            <span class="font-medium text-zinc-900">單件總成本</span>
+            <span id="out-total-cost" class="text-2xl font-mono font-semibold text-zinc-900">NT$ 63</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature: FAQ Accordion -->
+    <section id="faq" class="scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="text-2xl font-semibold tracking-tight text-zinc-900">常見問題</h2>
+        <p class="text-sm text-zinc-500 mt-1">選購與硬體升級前常見疑問整理。</p>
+      </div>
+      <div class="bg-white border border-zinc-200 rounded-lg divide-y divide-zinc-200">
+        <details class="group p-5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-medium text-zinc-900 text-sm">
+            A1 系列需要加購硬化鋼熱端才能印碳纖維線材嗎？
+            <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-zinc-500 mt-3 leading-relaxed">
+            是的。A1 與 A1 mini 標配不鏽鋼噴嘴，若需列印 PLA-CF、PETG-CF 等含磨料線材，建議加購硬化鋼快拆熱端以避免噴嘴迅速磨耗；且由於 A1 系列為開放式機身，仍不建議用來列印容易翹曲的 PAHT-CF 或 ABS。
+          </p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-medium text-zinc-900 text-sm">
+            P1 / X1 系列要怎麼串聯到 4 台 AMS（16 色列印）？
+            <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-zinc-500 mt-3 leading-relaxed">
+            連接 2 至 4 台 AMS 時，除了主機與 AMS 本體外，需另外選購「AMS Hub 多台串聯集線器」來取代原本機背的單台緩衝器。
+          </p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-medium text-zinc-900 text-sm">
+            封閉機箱對列印 ABS / ASA 有多重要？
+            <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-zinc-500 mt-3 leading-relaxed">
+            ABS 與 ASA 冷卻收縮率高，在開放環境下極易翹邊或層間開裂。封閉機箱能維持被動腔溫並阻隔冷風，搭配活性碳過濾風扇也能有效降低異味。
+          </p>
+        </details>
+        <details class="group p-5">
+          <summary class="flex items-center justify-between cursor-pointer list-none font-medium text-zinc-900 text-sm">
+            X1 Carbon 和企業級 X1E 主要差在哪裡？
+            <span class="text-zinc-400 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-zinc-500 mt-3 leading-relaxed">
+            X1E 增加了 60°C 主動加熱恒溫腔體、320°C 高溫噴頭、更強化之 HEPA + 活性碳過濾系統，並支援實體乙太網路與 WPA2 企業網路安全認證，適合需要印製 PPA-CF / PPS 等高階工程材料或重視內網資安的場域。
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+      <span>Bambu Lab 3D 列印系統規格與選配參考</span>
+      <span>參考價格以新台幣 (TWD) 計價，實際售價依官方代理商為準</span>
+    </div>
+  </footer>
+
+  <!-- Side Drawer -->
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/30 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="config-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-zinc-200 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-xl">
+    <div class="p-5 border-b border-zinc-200 flex items-center justify-between">
+      <h3 class="font-semibold text-zinc-900 text-base">配置清單明細</h3>
+      <button onclick="toggleDrawer(false)" class="text-sm text-zinc-500 hover:text-zinc-900 px-2 py-1">關閉</button>
+    </div>
+    <div id="drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3 bg-zinc-50/60"></div>
+    <div class="p-5 border-t border-zinc-200 bg-white space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-zinc-500">預估總金額 (TWD)</span>
+        <span id="drawer-total" class="text-xl font-mono font-semibold text-zinc-900">NT$ 0</span>
+      </div>
+      <button onclick="copyQuote()" class="w-full py-2.5 rounded-md bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium transition">
+        複製配置報價單文字
+      </button>
+        <button onclick="copyShareUrl()" class="w-full py-2 rounded-md bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-900 text-xs font-medium transition">
+        複製此配置的專屬分享連結
+      </button>
+
+      <div id="copy-toast" class="hidden text-center text-xs text-emerald-700 font-medium">
+        已複製報價單內容至剪貼簿
+      </div>
+    </div>
+  </aside>
+
+  <script>
+        const MACHINES = [
+      {
+        id: 'a1-mini', name: 'A1 mini', series: 'A 系列', img:'images/a1 mini.jpg',
+        tagline: '輕巧桌面級全自動入門機型', price: 7500, size: 180,
+        volume: '180 × 180 × 180 mm', kinematics: 'Bed Slinger', speed: '500 mm/s',
+        accel: '10,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '80 °C', chamber: '開放式',
+        enclosure: false, hardenedDefault: false,
+        sensors: '主動降噪 / 渦流壓力感測 / 全自動調平', extruder: '快拆熱端（標配不鏽鋼）',
+        amsType: 'AMS lite', amsPrice: 6900, amsMax: 1
+      },
+      {
+        id: 'a1', name: 'A1', series: 'A 系列', img: 'images/A1.jpg',
+        tagline: '標準尺寸全自動床移式機型', price: 11800, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'Bed Slinger', speed: '500 mm/s',
+        accel: '10,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '100 °C', chamber: '開放式',
+        enclosure: false, hardenedDefault: false,
+        sensors: '主動流量校準 / 全自動調平 / 纏料偵測', extruder: '快拆熱端（標配不鏽鋼）',
+        amsType: 'AMS lite', amsPrice: 6900, amsMax: 1
+      },
+      {
+        id: 'p1p', name: 'P1P', series: 'P 系列', img: 'images/P1P.jpg',
+        tagline: '高擴充性 CoreXY 開放框架', price: 17500, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'CoreXY', speed: '500 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '100 °C', chamber: '開放式（可改裝封閉）',
+        enclosure: false, hardenedDefault: false,
+        sensors: '自動調平 / 振動補償 / 斷料偵測', extruder: '全金屬熱端（標配不鏽鋼）',
+        amsType: 'AMS', amsPrice: 10900, amsMax: 4
+      },
+      {
+        id: 'p1s', name: 'P1S', series: 'P 系列', img: 'images/p1s.jpg',
+        tagline: '全封閉 CoreXY 工程入門機型', price: 22900, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'CoreXY', speed: '500 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '100 °C', chamber: '封閉式機箱',
+        enclosure: true, hardenedDefault: false,
+        sensors: '自動調平 / 振動補償 / 活性碳過濾風扇', extruder: '全金屬熱端（標配不鏽鋼）',
+        amsType: 'AMS', amsPrice: 10900, amsMax: 4
+      },
+      {
+        id: 'p2s', name: 'P2S', series: 'P 系列', img: 'images/p2s.jpg',
+        tagline: '新世代進階全封閉 CoreXY（支援 AMS 2 Pro）', price: 26900, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'CoreXY', speed: '500 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '110 °C', chamber: '強化封閉機箱',
+        enclosure: true, hardenedDefault: true,
+        sensors: 'AI 視覺監控 / 自動流量校準 / 活性碳過濾', extruder: '硬化鋼噴頭 + 硬化鋼齒輪',
+        amsType: 'AMS 2 Pro', amsPrice: 11900, amsMax: 4
+      },
+      {
+        id: 'x1c', name: 'X1 Carbon', series: 'X 系列', img: 'images/x1c.jpg',
+        tagline: '經典旗艦 AI 雷達高速 CoreXY', price: 38900, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'CoreXY（碳纖維導桿）', speed: '500 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '110 °C', chamber: '封閉鋁合金玻璃機箱',
+        enclosure: true, hardenedDefault: true,
+        sensors: 'Micro LiDAR 光學雷達 / AI 偵測 / 雙重自動調平', extruder: '硬化鋼噴頭 + 硬化鋼齒輪',
+        amsType: 'AMS', amsPrice: 10900, amsMax: 4
+      },
+      {
+        id: 'x1e', name: 'X1E', series: 'X 系列', img: 'images/x1e.jpg',
+        tagline: '企業級 60°C 主動加熱腔體機型', price: 89000, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'CoreXY（碳纖維導桿）', speed: '500 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '320 °C', bedTemp: '120 °C', chamber: '60 °C 主動加熱腔體',
+        enclosure: true, hardenedDefault: true,
+        sensors: 'Micro LiDAR / WPA2 企業網路 / 乙太網路', extruder: '320°C 硬化鋼噴頭 + 硬化鋼齒輪',
+        amsType: 'AMS', amsPrice: 10900, amsMax: 4
+      },
+      {
+        id: 'h2s', name: 'H2S', series: 'H 系列', img: 'images/h2s.jpg',
+        tagline: '大尺寸單噴頭高速旗艦機型', price: 54900, size: 340,
+        volume: '340 × 320 × 340 mm', kinematics: 'CoreXY（大尺寸強化框架）', speed: '600 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '350 °C', bedTemp: '120 °C', chamber: '65 °C 主動加熱腔體',
+        enclosure: true, hardenedDefault: true,
+        sensors: '全自動光學視覺校準 / AI 錯誤偵測', extruder: '350°C 高流量硬化鋼熱端',
+        amsType: 'AMS 2 Pro', amsPrice: 11900, amsMax: 4
+      },
+      {
+        id: 'h2d', name: 'H2D', series: 'H 系列', img: 'images/h2d.jpg',
+        tagline: '旗艦大尺寸雙噴頭多材料系統', price: 69900, size: 350,
+        volume: '350 × 320 × 325 mm', kinematics: 'CoreXY（獨立雙噴頭）', speed: '600 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '350 °C', bedTemp: '120 °C', chamber: '65 °C 主動加熱腔體',
+        enclosure: true, hardenedDefault: true,
+        sensors: '雙噴頭自動對位校準 / AI 視覺監控', extruder: '雙獨立 350°C 硬化鋼噴頭',
+        amsType: 'AMS 2 Pro', amsPrice: 11900, amsMax: 4
+      },
+      {
+        id: 'h2d-laser', name: 'H2D Laser', series: 'H 系列', img: 'images/h2d-laser.jpg',
+        tagline: '雙噴頭 3D 列印 + 雷射雕刻複合旗艦', price: 85900, size: 350,
+        volume: '350 × 320 × 325 mm', kinematics: 'CoreXY（列印 / 雷射雙模組）', speed: '600 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '350 °C', bedTemp: '120 °C', chamber: '65 °C 主動加熱腔體',
+        enclosure: true, hardenedDefault: true,
+        sensors: '護目濾光玻璃門 / 火焰感測 / 排煙過濾', extruder: '雙 350°C 硬化鋼噴頭 + 10W/40W 雷射',
+        amsType: 'AMS 2 Pro', amsPrice: 11900, amsMax: 4
+        
+      } ,
+      {
+        id: 'p3s', name: 'P3S', series: 'P 系列', img: 'images/p3s.jpg',
+        tagline: '進階全封閉 CoreXY（請依官方規格微調）', price: 29900, size: 256,
+        volume: '256 × 256 × 256 mm', kinematics: 'CoreXY', speed: '600 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '300 °C', bedTemp: '110 °C', chamber: '封閉式機箱',
+        enclosure: true, hardenedDefault: true,
+        sensors: 'AI 視覺監控 / 自動流量校準 / 活性碳過濾', extruder: '硬化鋼噴頭 + 硬化鋼齒輪',
+        amsType: 'AMS 2 Pro', amsPrice: 11900, amsMax: 4
+      },
+      {
+        id: 'h3c', name: 'H3C', series: 'H 系列', img: 'images/h3c.jpg',
+        tagline: '大尺寸高速旗艦（請依官方規格微調）', price: 79900, size: 350,
+        volume: '350 × 320 × 340 mm', kinematics: 'CoreXY（強化框架）', speed: '600 mm/s',
+        accel: '20,000 mm/s²', nozzleTemp: '350 °C', bedTemp: '120 °C', chamber: '65 °C 主動加熱腔體',
+        enclosure: true, hardenedDefault: true,
+        sensors: '全自動光學視覺校準 / AI 視覺監控', extruder: '350°C 高流量硬化鋼熱端',
+        amsType: 'AMS 2 Pro', amsPrice: 11900, amsMax: 4
+      }
+
+    ];
+
+
+    const FILAMENTS = [
+      { id: 'pla', name: 'PLA Basic', type: '基礎通用', price: 650, desc: '低翹曲、易成型，適用於一般原型與展示模型。', req: 'none' },
+      { id: 'petg', name: 'PETG HF', type: '耐候韌性', price: 720, desc: '兼具韌性與耐熱度，適合功能性機構件。', req: 'none' },
+      { id: 'tpu', name: 'TPU 95A HF', type: '彈性體', price: 1150, desc: '高韌性柔性材料，適用於緩衝與防護組件。', req: 'none' },
+      { id: 'abs', name: 'ABS', type: '工程耐溫', price: 750, desc: '耐衝擊且耐熱，建議於封閉機箱環境下成型。', req: 'enclosure' },
+      { id: 'asa', name: 'ASA', type: '戶外抗UV', price: 850, desc: '抗紫外線與耐候性佳，適用於戶外機構件。', req: 'enclosure' },
+      { id: 'paht-cf', name: 'PAHT-CF', type: '尼龍碳纖', price: 2450, desc: '低吸水率與高剛性，需封閉腔體及硬化鋼配件。', req: 'hardened_enclosure' },
+      { id: 'pet-cf', name: 'PET-CF', type: '高剛性碳纖', price: 2150, desc: '尺寸穩定性優異，適合治具與結構連桿。', req: 'hardened_enclosure' },
+      { id: 'ppa-cf', name: 'PPA-CF', type: '高階工程碳纖', price: 4200, desc: '高強度與高耐熱性，建議搭配主動加熱腔體。', req: 'enterprise' }
+    ];
+
+    const UPGRADES = [
+      { id: 'p1p-enclosure', name: 'P1P 升級 P1S 封閉式改裝套件', price: 4990, compatible: ['p1p'], tag: '解鎖 ABS / ASA', desc: '含前後側板、玻璃門、上蓋與輔助風扇，提升工程線材成型穩定度。' },
+      { id: 'hardened-kit', name: '硬化鋼熱端與擠出機齒輪組', price: 1680, compatible: ['a1-mini', 'a1', 'p1p', 'p1s'], tag: '解鎖碳纖維線材', desc: '高耐磨硬化鋼組件，防止碳纖維與玻纖耗材造成磨耗。' },
+      { id: 'pei-plate', name: '雙面紋理 / 光滑 PEI 列印板', price: 1290, compatible: ['a1', 'p1p', 'p1s', 'x1c', 'x1e'], tag: '列印平台', desc: '256 × 256 mm 規格彈簧鋼板，冷卻後便於取件。' },
+      { id: 'pei-mini', name: 'A1 mini 專用光滑 PEI 列印板', price: 890, compatible: ['a1-mini'], tag: '列印平台', desc: '180 × 180 mm 規格專用彈簧鋼板。' },
+      { id: 'anti-vibration', name: '原廠減震腳墊組 (8入)', price: 690, compatible: ['p1p', 'p1s', 'x1c', 'x1e'], tag: '穩定降噪', desc: '減少高速 CoreXY 運動對桌面的共振傳導。' },
+      { id: 'air-filter', name: 'HEPA 與活性碳空氣過濾套件', price: 1450, compatible: ['p1s', 'x1c'], tag: '空氣過濾', desc: '降低工程塑膠列印時產生之異味與微粒。' }
+    ];
+
+    let state = { machineId: 'x1c', amsCount: 1, selectedUpgrades: new Set(), selectedFilaments: {}, compareExpanded: false };
+    const getMachine = () => MACHINES.find(m => m.id === state.machineId);
+    const hasEnclosure = () => getMachine().enclosure || (state.machineId === 'p1p' && state.selectedUpgrades.has('p1p-enclosure'));
+    const hasHardened = () => getMachine().hardenedDefault || state.selectedUpgrades.has('hardened-kit');
+    const formatNTD = (num) => 'NT$ ' + num.toLocaleString('zh-TW');
+
+    function renderAll() {
+      renderMachineTabs();
+      renderActiveMachineCard();
+      renderBuildVolumeBox();
+      renderCompareTable();
+      renderFilaments();
+      renderAMS();
+      renderUpgrades();
+      renderSummaryAndDrawer();
+    }
+
+    function selectMachine(id) {
+      state.machineId = id;
+      const m = getMachine();
+      if (state.amsCount > m.amsMax) state.amsCount = m.amsMax;
+      for (const upgId of Array.from(state.selectedUpgrades)) {
+        const upg = UPGRADES.find(u => u.id === upgId);
+        if (!upg || !upg.compatible.includes(id)) state.selectedUpgrades.delete(upgId);
+      }
+      renderAll();
+    }
+
+    function renderBuildVolumeBox() {
+      const m = getMachine();
+      const pct = Math.round((m.size / 256) * 100);
+      const box = document.getElementById('active-bed-box');
+      box.style.width = `${pct}%`;
+      box.style.height = `${pct}%`;
+      document.getElementById('active-bed-label').textContent = `${m.size} × ${m.size} mm`;
+    }
+
+    function renderMachineTabs() {
+      document.getElementById('machine-tabs').innerHTML = MACHINES.map(m => {
+        const active = m.id === state.machineId;
+        return `<button onclick="selectMachine('${m.id}')" class="text-left p-3.5 rounded-lg border transition ${active ? 'bg-zinc-900 border-zinc-900 text-white' : 'bg-white border-zinc-200 hover:border-zinc-400 text-zinc-900'}">
+          <div class="font-semibold text-sm">${m.name}</div>
+          <div class="text-xs font-mono mt-1 ${active ? 'text-zinc-300' : 'text-zinc-500'}">${formatNTD(m.price)}</div>
+        </button>`;
+      }).join('');
+    }
+
+        function renderActiveMachineCard() {
+      const m = getMachine();
+      const enc = hasEnclosure();
+      const hard = hasHardened();
+      document.getElementById('active-machine-card').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 左側：機器實體圖片 -->
+          <div class="lg:col-span-4 bg-zinc-50 border border-zinc-200 rounded-md overflow-hidden aspect-square flex items-center justify-center relative">
+            <img
+              src="${m.img}"
+              alt="${m.name}"
+              class="w-full h-full object-contain p-4"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div style="display:none;" class="absolute inset-0 flex-col items-center justify-center text-center p-4 text-zinc-400">
+              <div class="text-xs font-mono mb-1">${m.img}</div>
+              <div class="text-xs">尚未放入圖片，請將檔案存至該路徑</div>
+            </div>
+          </div>
+
+          <!-- 右側：規格明細 -->
+          <div class="lg:col-span-8 flex flex-col justify-between space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-100 pb-5">
+              <div>
+                <div class="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-1">${m.series} · ${m.kinematics}</div>
+                <h3 class="text-3xl font-semibold text-zinc-900">${m.name}</h3>
+                <p class="text-sm text-zinc-500 mt-1">${m.tagline}</p>
+              </div>
+              <div class="sm:text-right">
+                <div class="text-xs text-zinc-500">單機參考價格</div>
+                <div class="text-2xl font-mono font-semibold text-zinc-900">${formatNTD(m.price)}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 text-sm">
+              <div><div class="text-xs text-zinc-400">成型尺寸</div><div class="font-medium text-zinc-900 mt-0.5">${m.volume}</div></div>
+              <div><div class="text-xs text-zinc-400">最高速度</div><div class="font-medium text-zinc-900 mt-0.5">${m.speed}</div></div>
+              <div><div class="text-xs text-zinc-400">最大加速度</div><div class="font-medium text-zinc-900 mt-0.5">${m.accel}</div></div>
+              <div><div class="text-xs text-zinc-400">噴頭最高溫</div><div class="font-medium text-zinc-900 mt-0.5">${m.nozzleTemp}</div></div>
+              <div><div class="text-xs text-zinc-400">熱床最高溫</div><div class="font-medium text-zinc-900 mt-0.5">${m.bedTemp}</div></div>
+              <div><div class="text-xs text-zinc-400">腔體環境</div><div class="font-medium text-zinc-900 mt-0.5">${m.chamber}</div></div>
+            </div>
+
+            <div class="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs text-zinc-600">${m.sensors} ｜ ${m.extruder}</div>
+              <div class="flex gap-1.5 text-xs">
+                <span class="px-2 py-0.5 rounded ${enc ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-zinc-100 text-zinc-500'}">機箱：${enc ? '封閉式' : '開放式'}</span>
+                <span class="px-2 py-0.5 rounded ${hard ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-zinc-100 text-zinc-500'}">熱端：${hard ? '硬化鋼' : '不鏽鋼'}</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+
+    function toggleCompareTable() {
+      state.compareExpanded = !state.compareExpanded;
+      document.getElementById('compare-table-wrapper').classList.toggle('hidden', !state.compareExpanded);
+      document.getElementById('compare-toggle-text').textContent = state.compareExpanded ? '收合表格' : '展開表格';
+    }
+
+    function renderCompareTable() {
+      const rows = [
+        { label: '參考價格', fn: m => formatNTD(m.price) },
+        { label: '成型尺寸', fn: m => m.volume },
+        { label: '運動結構', fn: m => m.kinematics },
+        { label: '最大加速度', fn: m => m.accel },
+        { label: '噴頭最高溫', fn: m => m.nozzleTemp },
+        { label: '熱床最高溫', fn: m => m.bedTemp },
+        { label: '封閉機箱', fn: m => m.enclosure ? '標配' : '開放式' },
+        { label: '硬化鋼配件', fn: m => m.hardenedDefault ? '標配' : '選配' }
+      ];
+      document.getElementById('compare-table').innerHTML = `
+        <thead class="bg-zinc-50 border-b border-zinc-200">
+          <tr><th class="p-3.5 text-zinc-500 font-medium w-32">規格項目</th>
+          ${MACHINES.map(m => `<th class="p-3.5 font-semibold cursor-pointer ${m.id === state.machineId ? 'bg-zinc-900 text-white' : 'text-zinc-900 hover:bg-zinc-100'}" onclick="selectMachine('${m.id}')">${m.name}</th>`).join('')}</tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-200">
+          ${rows.map(r => `<tr><td class="p-3.5 text-zinc-500 font-medium bg-zinc-50/50">${r.label}</td>${MACHINES.map(m => `<td class="p-3.5 text-xs sm:text-sm ${m.id === state.machineId ? 'bg-zinc-50 text-zinc-900 font-medium' : 'text-zinc-600'}">${r.fn(m)}</td>`).join('')}</tr>`).join('')}
+        </tbody>`;
+    }
+
+    function getFilamentStatus(fil) {
+      const m = getMachine(), enc = hasEnclosure(), hard = hasHardened();
+      if (fil.req === 'none') return { code: 'ok', label: '支援' };
+      if (fil.req === 'enclosure') {
+        if (enc) return { code: 'ok', label: m.enclosure ? '支援' : '已解鎖' };
+        return m.id === 'p1p' ? { code: 'upg', label: '需封閉套件' } : { code: 'no', label: '不建議' };
+      }
+      if (fil.req === 'hardened_enclosure') {
+        if (enc && hard) return { code: 'ok', label: (m.enclosure && m.hardenedDefault) ? '支援' : '已解鎖' };
+        if (!enc && m.id === 'p1p') return { code: 'upg', label: '需封閉與硬化鋼' };
+        return !enc ? { code: 'no', label: '不建議' } : { code: 'upg', label: '需硬化鋼套件' };
+      }
+      if (fil.req === 'enterprise') {
+        if (m.id === 'x1e') return { code: 'ok', label: '支援' };
+        return (enc && hard) ? { code: 'upg', label: '建議主動腔溫' } : { code: 'no', label: '不建議' };
+      }
+      return { code: 'ok', label: '支援' };
+    }
+
+    function renderFilaments() {
+      document.getElementById('filament-machine-name').textContent = getMachine().name;
+      document.getElementById('filament-grid').innerHTML = FILAMENTS.map(f => {
+        const s = getFilamentStatus(f), qty = state.selectedFilaments[f.id] || 0;
+        const badge = s.code === 'ok' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : s.code === 'upg' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-zinc-100 text-zinc-500 border-zinc-200';
+        return `<div class="bg-white border border-zinc-200 rounded-lg p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2"><span class="text-xs text-zinc-400">${f.type}</span><span class="text-[11px] px-2 py-0.5 rounded border ${badge}">${s.label}</span></div>
+            <h4 class="font-semibold text-zinc-900 text-base">${f.name}</h4>
+            <p class="text-xs text-zinc-500 mt-1 leading-relaxed">${f.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between">
+            <span class="font-mono text-sm text-zinc-900">${formatNTD(f.price)}</span>
+            ${qty > 0 ? `<div class="flex items-center gap-2 border border-zinc-300 rounded px-1.5 py-0.5"><button onclick="updateFilamentQty('${f.id}', -1)" class="text-zinc-600 px-1">-</button><span class="text-xs font-mono font-semibold text-zinc-900">${qty}</span><button onclick="updateFilamentQty('${f.id}', 1)" class="text-zinc-600 px-1">+</button></div>` : `<button onclick="updateFilamentQty('${f.id}', 1)" class="text-xs px-2.5 py-1 rounded border border-zinc-300 hover:border-zinc-900 text-zinc-800 transition">加入</button>`}
+          </div></div>`;
+      }).join('');
+    }
+
+    function updateFilamentQty(id, delta) {
+      const next = (state.selectedFilaments[id] || 0) + delta;
+      if (next <= 0) delete state.selectedFilaments[id]; else state.selectedFilaments[id] = next;
+      renderFilaments(); renderSummaryAndDrawer();
+    }
+
+    function renderAMS() {
+      const m = getMachine();
+      document.getElementById('ams-card').innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><h3 class="font-semibold text-zinc-900 text-base">${m.amsType} 自動供料系統</h3>
+        <p class="text-xs text-zinc-500 mt-1">單台參考價格 ${formatNTD(m.amsPrice)}，最多支援 ${m.amsMax} 台（${m.amsMax * 4} 色）。目前：${state.amsCount > 0 ? state.amsCount * 4 + ' 色' : '單色模式'}</p></div>
+        <div class="flex items-center gap-3 border border-zinc-300 rounded-md p-1 self-start sm:self-auto">
+          <button onclick="changeAMS(-1)" class="w-7 h-7 rounded hover:bg-zinc-100 text-zinc-800 disabled:opacity-30" ${state.amsCount <= 0 ? 'disabled' : ''}>-</button>
+          <span class="w-5 text-center font-mono text-sm font-semibold">${state.amsCount}</span>
+          <button onclick="changeAMS(1)" class="w-7 h-7 rounded hover:bg-zinc-100 text-zinc-800 disabled:opacity-30" ${state.amsCount >= m.amsMax ? 'disabled' : ''}>+</button>
+        </div></div>`;
+    }
+
+    function changeAMS(delta) { const m = getMachine(); state.amsCount = Math.max(0, Math.min(m.amsMax, state.amsCount + delta)); renderAMS(); renderSummaryAndDrawer(); }
+
+    function renderUpgrades() {
+      const compat = UPGRADES.filter(u => u.compatible.includes(state.machineId));
+      document.getElementById('upgrades-grid').innerHTML = compat.map(u => {
+        const checked = state.selectedUpgrades.has(u.id);
+        return `<div onclick="toggleUpgrade('${u.id}')" class="cursor-pointer rounded-lg p-5 border transition flex flex-col justify-between ${checked ? 'bg-zinc-900 border-zinc-900 text-white' : 'bg-white border-zinc-200 hover:border-zinc-400 text-zinc-900'}">
+          <div><div class="flex items-center justify-between text-xs mb-2"><span class="${checked ? 'text-zinc-300' : 'text-zinc-500'}">${u.tag}</span><span class="font-medium">${checked ? '已選取' : '未選取'}</span></div>
+          <h4 class="font-semibold text-base">${u.name}</h4><p class="text-xs mt-1.5 leading-relaxed ${checked ? 'text-zinc-300' : 'text-zinc-500'}">${u.desc}</p></div>
+          <div class="mt-4 pt-3 border-t ${checked ? 'border-zinc-700' : 'border-zinc-100'} font-mono text-sm font-medium">+ ${formatNTD(u.price)}</div></div>`;
+      }).join('');
+    }
+
+    function toggleUpgrade(id) {
+      if (state.selectedUpgrades.has(id)) state.selectedUpgrades.delete(id); else state.selectedUpgrades.add(id);
+      renderActiveMachineCard(); renderFilaments(); renderUpgrades(); renderSummaryAndDrawer();
+    }
+
+       function getCartSummary() {
+      const m = getMachine();
+      let items = [
+        { type: 'machine', id: m.id, name: `Bambu Lab ${m.name} 主機`, price: m.price, qty: 1 }
+      ];
+      if (state.amsCount > 0) {
+        items.push({ type: 'ams', id: 'ams', name: `${m.amsType} 供料系統`, price: m.amsPrice, qty: state.amsCount });
+      }
+      for (const upgId of state.selectedUpgrades) {
+        const u = UPGRADES.find(x => x.id === upgId);
+        if (u) items.push({ type: 'upgrade', id: u.id, name: u.name, price: u.price, qty: 1 });
+      }
+      for (const [filId, qty] of Object.entries(state.selectedFilaments)) {
+        const f = FILAMENTS.find(x => x.id === filId);
+        if (f) items.push({ type: 'filament', id: f.id, name: `線材 ${f.name}`, price: f.price, qty });
+      }
+      return {
+        items,
+        total: items.reduce((s, i) => s + i.price * i.qty, 0),
+        count: items.reduce((s, i) => s + i.qty, 0)
+      };
+    }
+
+    function removeFromCart(type, id) {
+      if (type === 'ams') {
+        state.amsCount = 0;
+        renderAMS();
+      } else if (type === 'upgrade') {
+        state.selectedUpgrades.delete(id);
+        renderActiveMachineCard();
+        renderFilaments();
+        renderUpgrades();
+      } else if (type === 'filament') {
+        delete state.selectedFilaments[id];
+        renderFilaments();
+      }
+      renderSummaryAndDrawer();
+    }
+
+    function renderSummaryAndDrawer() {
+      const { items, total, count } = getCartSummary();
+      document.getElementById('nav-total-price').textContent = formatNTD(total);
+      document.getElementById('nav-badge').textContent = count;
+      document.getElementById('drawer-total').textContent = formatNTD(total);
+
+      document.getElementById('drawer-items').innerHTML = items.map(i => `
+        <div class="bg-white border border-zinc-200 rounded-md p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-zinc-900 truncate">${i.name}</div>
+            <div class="text-xs text-zinc-500 mt-0.5 font-mono">${formatNTD(i.price)} × ${i.qty}</div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="font-mono text-sm font-medium text-zinc-900">${formatNTD(i.price * i.qty)}</div>
+            ${i.type !== 'machine' ? `
+              <button
+                onclick="removeFromCart('${i.type}', '${i.id}')"
+                class="text-xs text-zinc-400 hover:text-red-600 transition px-1.5 py-0.5 rounded hover:bg-red-50"
+                title="移除此項目"
+              >
+                刪除
+              </button>
+            ` : `
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-500">主機</span>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+
+    function toggleDrawer(open) {
+      const b = document.getElementById('drawer-backdrop'), d = document.getElementById('config-drawer');
+      if (open) { b.classList.remove('hidden'); requestAnimationFrame(() => { b.classList.remove('opacity-0'); d.classList.remove('translate-x-full'); }); }
+      else { b.classList.add('opacity-0'); d.classList.add('translate-x-full'); setTimeout(() => b.classList.add('hidden'), 250); }
+    }
+
+    function copyQuote() {
+      const { items, total } = getCartSummary();
+      const lines = ['Bambu Lab 3D 列印系統配置清單', `日期：${new Date().toLocaleDateString('zh-TW')}`, '--------------------------------', ...items.map(i => `${i.name} x${i.qty}：${formatNTD(i.price * i.qty)}`), '--------------------------------', `預估總金額：${formatNTD(total)} (TWD)`];
+      navigator.clipboard.writeText(lines.join('\n')).then(() => { const t = document.getElementById('copy-toast'); t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2500); });
+    }
+
+    // 1. Scroll-linked Video Scrubbing
+    (function initScrollVideo() {
+      const section = document.getElementById('scroll-video-section');
+      const video = document.getElementById('scrubVideo');
+      const bar = document.getElementById('scrub-progress');
+      const c1 = document.getElementById('caption-1'), c2 = document.getElementById('caption-2'), c3 = document.getElementById('caption-3');
+      if (!section || !video) return;
+      let targetTime = 0, currentTime = 0;
+
+      function updateProgress() {
+        const rect = section.getBoundingClientRect();
+        const scrollable = section.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        bar.style.width = `${(progress * 100).toFixed(1)}%`;
+        if (video.duration) targetTime = progress * video.duration;
+        c1.style.opacity = progress < 0.30 ? '1' : '0';
+        c2.style.opacity = (progress >= 0.38 && progress < 0.72) ? '1' : '0';
+        c3.style.opacity = progress >= 0.78 ? '1' : '0';
+        c3.style.pointerEvents = progress >= 0.78 ? 'auto' : 'none';
+      }
+
+      function smoothLoop() {
+        if (video.duration && Math.abs(targetTime - currentTime) > 0.01) {
+          currentTime += (targetTime - currentTime) * 0.12;
+          video.currentTime = currentTime;
+        }
+        requestAnimationFrame(smoothLoop);
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      video.addEventListener('loadedmetadata', updateProgress);
+      updateProgress();
+      smoothLoop();
+    })();
+
+    // 2. Bed X/Y Coordinate Tracker
+    (function initBedTracker() {
+      const tracker = document.getElementById('bed-tracker');
+      const readout = document.getElementById('coord-readout');
+      const cx = document.getElementById('bed-crosshair-x'), cy = document.getElementById('bed-crosshair-y');
+      tracker.addEventListener('mousemove', e => {
+        const rect = tracker.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const size = getMachine().size;
+        const mmX = ((x / rect.width) * size).toFixed(1);
+        const mmY = (((rect.height - y) / rect.height) * size).toFixed(1);
+        readout.textContent = `X: ${mmX}  Y: ${mmY}`;
+        cx.style.top = `${y}px`; cy.style.left = `${x}px`;
+        cx.classList.remove('hidden'); cy.classList.remove('hidden');
+      });
+      tracker.addEventListener('mouseleave', () => { cx.classList.add('hidden'); cy.classList.add('hidden'); });
+    })();
+
+    // 3. Before / After Slider Drag
+    (function initCompareSlider() {
+      const slider = document.getElementById('compare-slider');
+      const after = document.getElementById('compare-after');
+      const handle = document.getElementById('compare-handle');
+      let dragging = false;
+
+      function setPos(clientX) {
+        const rect = slider.getBoundingClientRect();
+        const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+        after.style.width = `${pct}%`;
+        handle.style.left = `${pct}%`;
+      }
+
+      handle.addEventListener('pointerdown', () => dragging = true);
+      window.addEventListener('pointerup', () => dragging = false);
+      slider.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
+      slider.addEventListener('click', e => setPos(e.clientX));
+    })();
+
+    // 4. Web Audio Noise Level Simulator
+    let audioCtx = null, noiseNode = null, activeBtn = null;
+    function toggleNoiseSim(mode, btn) {
+      const status = document.getElementById('audio-status');
+      if (activeBtn === btn) {
+        stopNoise();
+        status.textContent = '已停止播放。';
+        return;
+      }
+      stopNoise();
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = buffer;
+      noiseNode.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = mode === 'quiet' ? 320 : 880;
+
+      const gain = audioCtx.createGain();
+      gain.gain.value = mode === 'quiet' ? 0.04 : 0.14;
+
+      noiseNode.connect(filter).connect(gain).connect(audioCtx.destination);
+      noiseNode.start();
+
+      activeBtn = btn;
+      btn.textContent = '停止';
+      btn.classList.add('bg-zinc-900', 'text-white', 'border-zinc-900');
+      status.textContent = mode === 'quiet' ? '正在模擬：靜音模式（約 45 dB）' : '正在模擬：標準高速模式（約 58 dB）';
+    }
+
+    function stopNoise() {
+      if (noiseNode) { noiseNode.stop(); noiseNode = null; }
+      if (audioCtx) { audioCtx.close(); audioCtx = null; }
+      if (activeBtn) {
+        activeBtn.textContent = '試聽';
+        activeBtn.classList.remove('bg-zinc-900', 'text-white', 'border-zinc-900');
+        activeBtn = null;
+      }
+    }
+        // Cost Calculator
+    function calcCost() {
+      const w = parseFloat(document.getElementById('calc-weight').value) || 0;
+      const h = parseFloat(document.getElementById('calc-hours').value) || 0;
+      const p = parseFloat(document.getElementById('calc-fil-price').value) || 0;
+      const r = parseFloat(document.getElementById('calc-elec-rate').value) || 0;
+      const mat = (w / 1000) * p;
+      const elec = h * 0.12 * r;
+      document.getElementById('out-mat-cost').textContent = 'NT$ ' + Math.round(mat);
+      document.getElementById('out-elec-cost').textContent = 'NT$ ' + elec.toFixed(1);
+      document.getElementById('out-total-cost').textContent = 'NT$ ' + Math.round(mat + elec);
+    }
+
+    // Shareable Config URL (Read & Copy)
+    function copyShareUrl() {
+      const params = new URLSearchParams();
+      params.set('m', state.machineId);
+      params.set('ams', state.amsCount);
+      if (state.selectedUpgrades.size > 0) {
+        params.set('upg', Array.from(state.selectedUpgrades).join(','));
+      }
+      const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+      navigator.clipboard.writeText(url).then(() => {
+        const toast = document.getElementById('copy-toast');
+        toast.textContent = '已複製專屬配置連結至剪貼簿';
+        toast.classList.remove('hidden');
+        setTimeout(() => { toast.classList.add('hidden'); toast.textContent = '已複製報價單內容至剪貼簿'; }, 2500);
+      });
+    }
+
+    (function loadFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const m = params.get('m');
+      if (m && MACHINES.some(x => x.id === m)) state.machineId = m;
+      const ams = params.get('ams');
+      if (ams !== null) state.amsCount = Math.max(0, Math.min(getMachine().amsMax, parseInt(ams, 10) || 0));
+      const upg = params.get('upg');
+      if (upg) upg.split(',').forEach(id => state.selectedUpgrades.add(id));
+    })();
+
+    // Back to Top visibility
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+      if (window.scrollY > 400) {
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+      }
+    }, { passive: true });
+
+    calcCost();
+
+    renderAll();
+  </script>
+  
+    <!-- Back to Top Button -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-30 w-10 h-10 rounded-md bg-white border border-zinc-300 text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 shadow-sm hidden items-center justify-center transition text-sm" title="回到頂部">
+    ↑
+  </button>
+
+</body>
+</html>

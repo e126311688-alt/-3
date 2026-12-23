@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>官方配件與升級套件 | Bambu Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-zinc-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="font-bold tracking-tight text-lg text-zinc-900">Bambu Lab</span>
+        <span class="text-zinc-300">|</span>
+        <span class="text-sm text-zinc-500">官方配件目錄</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm text-zinc-600">
+        <a href="index.html" class="hover:text-zinc-900 transition">機型總覽</a>
+        <a href="index.html#compare" target="_blank" class="hover:text-zinc-900 transition">規格比較</a>
+        <a href="accessories.html" class="text-zinc-900 font-medium border-b-2 border-[#00ae42] pb-0.5">周邊配件</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-14">
+    <!-- Page Title -->
+    <div class="mb-10">
+      <h1 class="text-3xl font-semibold tracking-tight text-zinc-900">官方周邊配件與升級套件</h1>
+      <p class="text-zinc-500 text-sm mt-2">依據硬體類別瀏覽各機型相容之原廠耗材與升級組件。</p>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-zinc-200">
+      <div id="category-filters" class="flex flex-wrap gap-2"></div>
+      <div class="w-full md:w-64">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="搜尋品名或機型（如 X1C）"
+          class="w-full bg-white border border-zinc-300 rounded-md px-3.5 py-2 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900 transition"
+        />
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <footer class="border-t border-zinc-200 bg-white mt-16 py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-2">
+      <span>Bambu Lab 產品規格與配件整理</span>
+      <span>價格單位為新台幣 (TWD)，實際售價依官方公告為準</span>
+    </div>
+  </footer>
+
+  <script>
+    const CATEGORIES = ['全部', '熱端與擠出', '列印平台', 'AMS 供料系統', '機箱與過濾', '保養耗材'];
+
+    const ACCESSORIES = [
+      {
+        cat: '熱端與擠出',
+        name: 'A1 / A1 mini 快拆熱端',
+        spec: '0.2 / 0.4 / 0.6 / 0.8 mm',
+        compat: ['A1 mini', 'A1'],
+        price: 'NT$ 450 - 550',
+        material: '不鏽鋼 / 硬化鋼',
+        desc: '磁吸式快拆結構，免拆排線即可更換不同口徑噴嘴。列印碳纖維或玻纖線材請選用硬化鋼規格。'
+      },
+      {
+        cat: '熱端與擠出',
+        name: 'X1 / P1 系列完整熱端總成',
+        spec: '0.4 / 0.6 mm',
+        compat: ['P1P', 'P1S', 'X1C', 'X1E'],
+        price: 'NT$ 1,150 - 1,350',
+        material: '硬化鋼 / 不鏽鋼',
+        desc: '包含熱端、陶瓷加熱片、熱敏電阻與冷卻風扇之預組裝模組，便於快速維護與更換。'
+      },
+      {
+        cat: '熱端與擠出',
+        name: '硬化鋼擠出機齒輪組',
+        spec: 'HRC 60+ 高耐磨',
+        compat: ['P1P', 'P1S'],
+        price: 'NT$ 690',
+        material: '硬化鋼',
+        desc: 'P1 系列處理 PAHT-CF、PET-CF 等磨耗性工程複合線材之必要升級組件。'
+      },
+      {
+        cat: '列印平台',
+        name: '雙面紋理 PEI 彈簧鋼板',
+        spec: '256 × 256 mm',
+        compat: ['A1', 'P1P', 'P1S', 'X1C', 'X1E'],
+        price: 'NT$ 1,090',
+        material: '紋理 PEI 塗層',
+        desc: '通用型列印平台，適用於 PLA、PETG、TPU 與 ABS，底面呈現霧面顆粒質感。'
+      },
+      {
+        cat: '列印平台',
+        name: '光滑 PEI 列印板',
+        spec: '256 × 256 mm',
+        compat: ['A1', 'P1P', 'P1S', 'X1C', 'X1E'],
+        price: 'NT$ 1,290',
+        material: '平滑 PEI 塗層',
+        desc: '提供平整光滑之模型底面，適合對機構配合度與外觀平面度有要求的零件。'
+      },
+      {
+        cat: 'AMS 供料系統',
+        name: 'AMS Hub 多台串聯集線器',
+        spec: '最多支援 4 台串聯',
+        compat: ['P1P', 'P1S', 'X1C', 'X1E'],
+        price: 'NT$ 1,690',
+        material: '4 進 1 緩衝模組',
+        desc: '擴充超過一台 AMS 時（最高 16 色列印）用以取代機背原廠單台緩衝器。'
+      },
+      {
+        cat: 'AMS 供料系統',
+        name: '4-in-1 PTFE 氣管轉接頭',
+        spec: '外部進料整合',
+        compat: ['A1 mini', 'A1', 'P1P', 'P1S', 'X1C'],
+        price: 'NT$ 190',
+        material: '低摩擦接頭',
+        desc: '整合 AMS 與外部線盤架進料路徑，切換 TPU 或特殊線材時無須反覆拔插氣管。'
+      },
+      {
+        cat: '機箱與過濾',
+        name: 'P1P 升級 P1S 封閉式改裝套件',
+        spec: '完整機箱組件',
+        compat: ['P1P'],
+        price: 'NT$ 4,990',
+        material: '玻璃門 / 側板 / 上蓋',
+        desc: '含前後護板、輔助冷卻風扇、腔體排氣扇與拖鏈，可提升 ABS / ASA 列印穩定度。'
+      },
+      {
+        cat: '機箱與過濾',
+        name: '活性碳空氣濾芯補充包',
+        spec: '原廠替換規格',
+        compat: ['P1S', 'X1C', 'X1E'],
+        price: 'NT$ 290',
+        material: '顆粒活性碳',
+        desc: '吸附高溫工程線材列印過程中產生之異味與揮發物，建議定期更換。'
+      },
+      {
+        cat: '機箱與過濾',
+        name: '減震腳墊組',
+        spec: '8 入 / 組',
+        compat: ['P1P', 'P1S', 'X1C', 'X1E'],
+        price: 'NT$ 690',
+        material: '高阻尼矽膠',
+        desc: '減少高速 CoreXY 運動對桌面的震動傳遞與噪音，適合多機並排配置環境。'
+      },
+      {
+        cat: '保養耗材',
+        name: '液體熱床膠',
+        spec: '水溶性配方',
+        compat: ['全系列通用'],
+        price: 'NT$ 350',
+        material: '易清潔塗層',
+        desc: '穩定模型附著力並防止高溫材料冷卻後損傷 PEI 板面，使用後可用清水擦拭。'
+      },
+      {
+        cat: '保養耗材',
+        name: '備用耗材切刀與擦嘴矽膠墊',
+        spec: '維護耗材包',
+        compat: ['全系列通用'],
+        price: 'NT$ 250',
+        material: '鋼製刀片 / 耐熱矽膠',
+        desc: '定期替換磨損耗材以維持換料切斷品質與噴嘴清潔度。'
+      }
+    ];
+
+    let activeCat = '全部';
+    let searchTerm = '';
+
+    function renderFilters() {
+      document.getElementById('category-filters').innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCat;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-md text-xs font-medium border transition ${
+              active
+                ? 'bg-zinc-900 text-white border-zinc-900'
+                : 'bg-white text-zinc-600 border-zinc-200 hover:border-zinc-400'
+            }"
+          >${cat}</button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCat = cat;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = searchTerm.toLowerCase();
+      const filtered = ACCESSORIES.filter(item => {
+        const matchCat = activeCat === '全部' || item.cat === activeCat;
+        const matchSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.compat.some(c => c.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-16 text-sm text-zinc-400">查無符合條件的配件。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white border border-zinc-200 rounded-lg p-6 flex flex-col justify-between hover:border-zinc-400 transition">
+          <div>
+            <div class="flex items-center justify-between text-xs text-zinc-500 mb-3">
+              <span>${item.cat}</span>
+              <span class="font-medium text-zinc-900">${item.price}</span>
+            </div>
+            <h2 class="text-base font-semibold text-zinc-900 leading-snug">${item.name}</h2>
+            <p class="text-xs text-zinc-500 mt-2 leading-relaxed">${item.desc}</p>
+            <div class="mt-4 pt-3 border-t border-zinc-100 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <div class="text-zinc-400">規格</div>
+                <div class="text-zinc-700 mt-0.5">${item.spec}</div>
+              </div>
+              <div>
+                <div class="text-zinc-400">材質</div>
+                <div class="text-zinc-700 mt-0.5">${item.material}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-100 flex flex-wrap gap-1.5">
+            ${item.compat.map(c => `<span class="text-[11px] px-2 py-0.5 rounded bg-zinc-100 text-zinc-600">${c}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchTerm = e.target.value.trim();
+      renderCatalog();
+    });
+
+    renderFilters();
+    renderCatalog();
+  </script>
+</body>
+</html>
